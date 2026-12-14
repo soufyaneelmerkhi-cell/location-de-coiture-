@@ -1,0 +1,49 @@
+﻿MSM LOCATION   |   Installation sur un autre ordinateur
+
+Décompresse tout le ZIP avant de commencer. Garde le dossier location
+entier, y compris .project, .classpath et .settings.
+
+Il faut déjà avoir sur cet ordinateur :
+• Java JDK 17
+• Eclipse IDE for Enterprise Java and Web Developers
+• Apache Tomcat 10.0
+• MySQL Server 8 et MySQL Workbench
+Ces logiciels sont à installer séparément. Les bibliothèques Java du projet
+sont déjà dans location/src/main/webapp/WEB-INF/lib.
+
+1. BASE DE DONNÉES
+Démarre MySQL Server. Ouvre MySQL Workbench et connecte-toi au serveur
+local avec ton propre compte administrateur MySQL.
+File > Open SQL Script > choisis location/installation.sql.
+Sans sélectionner de texte, clique sur le premier éclair jaune.
+Vérifie que la zone Action Output ne contient aucune erreur, puis actualise
+SCHEMAS. La base msm_location_demo doit contenir cinq tables.
+
+Le script crée une base de démonstration avec des exemples et un utilisateur
+MySQL local. Il ne contient pas les réservations ajoutées sur un autre PC.
+Si cette base ou le compte msm_local existent déjà sur ton ordinateur,
+vérifie leur configuration avant de lancer le script. Ne supprime rien.
+
+2. PROJET ECLIPSE
+Dans Eclipse, choisis File > Import > General > Existing Projects into
+Workspace > Next. Avec Select root directory > Browse, sélectionne le
+dossier location qui contient .project. Coche location puis clique sur Finish.
+Si le nom existe déjà, utilise File > Switch Workspace > Other et choisis
+un nouveau dossier vide avant de refaire l’import.
+
+3. LANCEMENT
+Clic droit sur location > Run As > Run on Server. Sélectionne Tomcat v10.0.
+Si Eclipse demande un dossier Tomcat, indique le dossier qui contient
+bin, conf et lib. Utilise Java 17. Clique sur Finish.
+Ouvre http://localhost:8080/location/login sur cet ordinateur.
+
+4. PREMIER ESSAI
+Identifiant admin     Mot de passe Admin2026!
+Identifiant client    Mot de passe Client2026!
+Essaie le compte client, ouvre Véhicules et recherche Toyota.
+Les identifiants ci-dessus servent à la page web uniquement.
+Utilise cette configuration de démonstration en local.
+
+En cas de problème, consulte location/LISEZ-MOI.txt. Si MySQL écoute sur
+un autre port, adapte 3306 dans location/src/main/java/db.properties
+puis redémarre Tomcat. Aucun fichier WAR à ouvrir dans Eclipse.

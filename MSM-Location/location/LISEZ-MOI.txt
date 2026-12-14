@@ -1,0 +1,66 @@
+MSM LOCATION  |  Projet web dynamique Eclipse
+Java 17  •  Apache Tomcat 10.0  •  MySQL 8
+
+DÉMARRAGE EN LOCAL
+
+1. Décompressez location-eclipse.zip dans un nouveau dossier.
+   Dans MySQL Workbench, ouvrez votre serveur local avec un compte
+   administrateur et exécutez tout le fichier location/installation.sql.
+   Il crée la base msm_location_demo, le compte MySQL msm_local et des
+   données de démonstration. Utilisez une base de démonstration neuve.
+   Si MySQL utilise un autre port que 3306 ou si le compte existe déjà,
+   adaptez src/main/java/db.properties.
+
+2. Dans Eclipse IDE for Enterprise Java, ouvrez File > Import > General >
+   Existing Projects into Workspace. Choisissez Select root directory,
+   indiquez le dossier location qui contient .project et cliquez sur Finish.
+   Si un ancien projet location existe déjà, utilisez un nouvel espace de
+   travail (File > Switch Workspace). Ne créez pas un second projet vide.
+
+3. Dans Project > Properties > Targeted Runtimes, cochez Apache Tomcat v10.0.
+   Si nécessaire, ajoutez-le dans Window > Preferences > Server >
+   Runtime Environments > Add. Sélectionnez un JDK 17.
+   Le projet utilise Jakarta Servlet 5.0. Tomcat 9 est incompatible.
+
+4. Clic droit sur location > Run As > Run on Server > Tomcat > Finish.
+   Ouvrez http://localhost:8080/location/ (adaptez le port si besoin).
+
+COMPTES DE DÉMONSTRATION
+
+   Administrateur    admin     Admin2026!
+   Client            client    Client2026!
+
+Ces comptes sont réservés aux essais locaux. Gardez ce serveur sur votre
+poste. Changez les mots de passe avant toute utilisation partagée.
+
+ESSAI RAPIDE
+
+Connectez-vous avec client. Dans Véhicules, recherchez Toyota, choisissez
+Réserver, puis deux dates à venir. Vérifiez le total dans Locations.
+Les deux jours indiqués sont inclus. Essayez les mêmes dates sur la même
+voiture pour vérifier le refus, puis annulez la réservation.
+Connectez-vous avec admin pour gérer le parc, les tarifs et les clients.
+Pour donner accès à un nouveau client, créez sa fiche dans Clients puis
+son compte dans Comptes en sélectionnant le rôle CLIENT et sa fiche.
+Utilisez le rôle ADMIN sans fiche client. La modification de son propre
+compte est bloquée. Une fiche encore utilisée ne peut pas être supprimée.
+
+ORGANISATION
+
+src/main/java/msm/Application.java     Routes, sessions et droits
+src/main/java/msm/Gestion.java         Traitement des formulaires et locations
+src/main/java/msm/Db.java              Requêtes JDBC préparées
+src/main/java/db.properties            Paramètres MySQL de démonstration
+src/main/webapp/WEB-INF/views          Pages JSP
+src/main/webapp/WEB-INF/lib            Bibliothèques incluses
+src/main/webapp/assets                 Feuille de style et photos
+
+Le projet a été reconstruit à partir d’une archive compilée sans sources
+Java ni script SQL. Il utilise une base indépendante et ne migre aucune
+ancienne donnée. Les photos illustrent les catégories de véhicules.
+
+AUTRE MÉTHODE POUR TOMCAT SANS ECLIPSE
+
+Après l’étape 1, copiez location.war dans le répertoire webapps d’un
+Tomcat 10.0 local puis démarrez Tomcat avec Java 17. Choisissez une seule
+méthode de déploiement par serveur. Le WAR utilise le port MySQL 3306.

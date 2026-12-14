@@ -1,0 +1,27 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MSM Location</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="${ctx}/dashboard">MSM <span>Location</span></a>
+    <nav>
+        <a href="${ctx}/dashboard" class="${page eq 'dashboard' ? 'active' : ''}">Accueil</a>
+        <a href="${ctx}/vehicles" class="${page eq 'vehicles' ? 'active' : ''}">Véhicules</a>
+        <a href="${ctx}/rentals" class="${page eq 'rentals' ? 'active' : ''}">Locations</a>
+        <c:if test="${admin}"><a href="${ctx}/categories" class="${page eq 'categories' ? 'active' : ''}">Catégories</a></c:if>
+        <c:if test="${admin}"><a href="${ctx}/clients" class="${page eq 'clients' ? 'active' : ''}">Clients</a></c:if>
+        <c:if test="${admin}"><a href="${ctx}/users" class="${page eq 'users' ? 'active' : ''}">Comptes</a></c:if>
+    </nav>
+    <form method="post" action="${ctx}/logout"><input type="hidden" name="token" value="${sessionScope.token}"><button class="light">Déconnexion</button></form>
+</header>
+<main>
+<c:if test="${not empty error}"><p class="alert"><c:out value="${error}"/></p><c:remove var="error" scope="session"/></c:if>
+<c:if test="${not empty ok}"><p class="notice"><c:out value="${ok}"/></p><c:remove var="ok" scope="session"/></c:if>
